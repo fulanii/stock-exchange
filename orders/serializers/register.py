@@ -12,9 +12,7 @@ class ResgisterUserReqSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         data = validated_data
 
-        user = User.objects.create_user(
-            username=data["username"], password=data["password"]
-        )
+        user = User.objects.create_user(username=data["username"], password=data["password"])
 
         return user
 
