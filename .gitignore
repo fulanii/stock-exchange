@@ -41,6 +41,7 @@ docker-compose.override.yml
 .idea/
 *.swp
 .DS_Store
+request.http
 
 # Claude Code personal settings
 .claude/settings.local.json

@@ -1,1 +1,1 @@
-from .hello_world import HelloWorld
+from .register import RegisterUserView
