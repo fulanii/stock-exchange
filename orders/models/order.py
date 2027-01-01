@@ -9,15 +9,21 @@ class Orders(models.Model):
         FAILED = "FAILED", "Failed"
         IN_PROGRESS = "IN PROGRESS", "In Progress"
 
+    class Side(models.TextChoices):
+        BUY = "BUY", "Buy"
+        SELL = "SELL", "Sell"
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="orders",
     )
+
     ticker = models.ForeignKey("Stocks", on_delete=models.CASCADE, related_name="orders")
     quantity = models.PositiveIntegerField()
-    min_amount_cents = models.PositiveIntegerField()
+    price_cents = models.PositiveIntegerField()
 
+    side = models.CharField(choices=Side.choices)
     status = models.CharField(choices=Status.choices, default=Status.PENDING)
     remaining = models.PositiveIntegerField(default=0)
 

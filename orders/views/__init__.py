@@ -1,3 +1,4 @@
 from .login import LoginView
-from .place_oder import PlaceOrder
+from .order import OrderView
 from .register import RegisterUserView
+from .stock import StocksView
