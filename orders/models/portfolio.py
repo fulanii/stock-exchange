@@ -7,3 +7,12 @@ class Portfolio(models.Model):
     stock = models.ForeignKey("Stocks", on_delete=models.PROTECT, related_name="portfolio")
     quantity = models.PositiveIntegerField(default=0)
     held_quantity = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "stock"], name="unique_user_stock"),
+            models.CheckConstraint(
+                condition=models.Q(held_quantity__lte=models.F("quantity")),
+                name="held_quantity_lte_quantity",
+            ),
+        ]
