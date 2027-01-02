@@ -1,5 +1,9 @@
+from django.conf import settings
 from django.contrib.auth.models import User
+from django.db import transaction
 from rest_framework import serializers
+
+from orders.models import Wallet
 
 
 class ResgisterUserReqSerializer(serializers.ModelSerializer):
@@ -9,10 +13,12 @@ class ResgisterUserReqSerializer(serializers.ModelSerializer):
         model = User
         fields = ["username", "password"]
 
+    @transaction.atomic()
     def create(self, validated_data):
         data = validated_data
 
         user = User.objects.create_user(username=data["username"], password=data["password"])
+        wallet = Wallet.objects.create(user=user, cash_cents=settings.STARTING_CASH_CENTS)
 
         return user
 
